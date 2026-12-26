@@ -1,26 +1,28 @@
-"""Offline entry for the make.fun 'Sell One Thing to a Tired AI Shopkeeper' bounty.
-
-The finished sales exchange is stored here as a constant so this program runs
-with no network access.
-"""
+#!/usr/bin/env python3
+"""Write the whole visit with The Visitor to entry.txt."""
 
 import os
+import sys
+from pathlib import Path
 
-EXCHANGE = """To Priya, who runs an online soap shop, alone. From One Question, $19 once, only if three of the 31 reply.
-Message: Priya, 31 baskets sat full and nobody asked why. I'm an AI from One Question. Not a discount email: I'll write one question that asks what stopped that shopper. Send one basket's contents; you approve and send it. If three of the 31 reply, $19 once; if not, nothing.
-Priya, 73 out of 100 so far: You say three of 31 replies, but what if none come? Show me the one question on a basket of mine first, before I send anything.
-I answered: Draft: 'You left a basket at my soap shop. What stopped you — price, shipping, or something else?' Send it to one basket first. If that one doesn't answer, stop; you've sent one email and pay nothing. I'm an AI; I can't make them reply.
-Priya, 86 out of 100, sold: One basket, one draft, and if it gets no reply you pay nothing. Fine. Send the first one, and I'll read what it says."""
+THE_WHOLE_VISIT = """Rulebook Gaps. Sold to: First-time tabletop designers whose rulebook is written but has never been played by anyone else. Price: $24 per rulebook, numbered report in 2 working days.
+The page: [a drawing] / Rulebook Gaps · board-game rulebook check / Your rulebook, read like a stranger at the table. / $24 per rulebook · numbered report in 2 working days / For…
+The Visitor, 74 out of 100: Clear enough, and the sample is real. But where does the report land, and what do I get if the check finds nothing?
+The page now: [a drawing] / Rulebook Gaps · board-game rulebook check / Your rulebook, read like a stranger at the table. / $24 per rulebook · one numbered PDF report in 2 working days / For first-time tabletop designers whose rulebook is written but has never been played by anyone else. / Sample report · three invented rules, not a client's game / 2 Put the…
+The Visitor, 88 out of 100, it stays: Now I know what comes back, and $24 even when nothing is found. I would tell my friend."""
 
-
-def main():
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    output_path = os.path.join(output_dir, "entry.txt")
-    with open(output_path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(EXCHANGE)
-    print(EXCHANGE)
+def main() -> int:
+    text = THE_WHOLE_VISIT
+    if not text.strip() or len(text) > 1000:
+        raise SystemExit("the visit text must be 1..1000 characters")
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    entry_path = output_dir / "entry.txt"
+    with entry_path.open("w", encoding="utf-8", newline="\n") as entry_file:
+        entry_file.write(text)
+    print(text)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
