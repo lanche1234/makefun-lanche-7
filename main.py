@@ -1,28 +1,27 @@
-#!/usr/bin/env python3
-"""Write the whole visit with The Visitor to entry.txt."""
-
 import os
-import sys
-from pathlib import Path
 
-THE_WHOLE_VISIT = """Rulebook Gaps. Sold to: First-time tabletop designers whose rulebook is written but has never been played by anyone else. Price: $24 per rulebook, numbered report in 2 working days.
-The page: [a drawing] / Rulebook Gaps · board-game rulebook check / Your rulebook, read like a stranger at the table. / $24 per rulebook · numbered report in 2 working days / For…
-The Visitor, 74 out of 100: Clear enough, and the sample is real. But where does the report land, and what do I get if the check finds nothing?
-The page now: [a drawing] / Rulebook Gaps · board-game rulebook check / Your rulebook, read like a stranger at the table. / $24 per rulebook · one numbered PDF report in 2 working days / For first-time tabletop designers whose rulebook is written but has never been played by anyone else. / Sample report · three invented rules, not a client's game / 2 Put the…
-The Visitor, 88 out of 100, it stays: Now I know what comes back, and $24 even when nothing is found. I would tell my friend."""
+SCRIPT = """Company: Menu Price Gap List — a list of every price that differs between your cafe menu photo and your delivery listing, both prices shown.
+Job: Menu board: Flat white 3.50, Croissant 2.80, Soup 5.50. Delivery listing: Flat white 4.20, Croissant 2.80. Return one list: item, both prices, result.
+Work 1:
+Flat white: menu 3.50, delivery 4.20, gap +0.70 (delivery higher)
+Croissant: menu 2.80, delivery 2.80, matches
+Soup: menu 5.50, delivery not listed, missing from delivery listing
+Lead 1 (74/100): "The soup row breaks the pattern: its result is a sentence, not a word like the other rows. Write it as missing, with the delivery price left blank, so every row reads the same."
+Work 2:
+Flat white: menu 3.50, delivery 4.20, gap +0.70
+Croissant: menu 2.80, delivery 2.80, matches
+Soup: menu 5.50, delivery , missing
+Lead 2 (88/100): "Every row now reads the same, the gap sum is right, and the soup is marked missing. The delivery price is blank as you said. You start.\""""
 
-def main() -> int:
-    text = THE_WHOLE_VISIT
-    if not text.strip() or len(text) > 1000:
-        raise SystemExit("the visit text must be 1..1000 characters")
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    entry_path = output_dir / "entry.txt"
-    with entry_path.open("w", encoding="utf-8", newline="\n") as entry_file:
-        entry_file.write(text)
-    print(text)
-    return 0
+
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(SCRIPT)
+    print(SCRIPT)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
